@@ -217,6 +217,7 @@ class Checks
 
     static void Main()
     {
+        TableChecks.Check();
         Matchups();
         Cards();
         Rewards();

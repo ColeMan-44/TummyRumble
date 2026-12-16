@@ -38,6 +38,8 @@ def play(page, url, screenshots):
 
     def tap(x, y):
         page.mouse.click(x, y)
+        # Button actions are consumed at the next frame, then drawn on the following one.
+        page.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done())))")
 
     def save():
         return page.evaluate(f"JSON.parse({SAVE} || 'null')")
@@ -163,6 +165,9 @@ def main():
         page.on("response", lambda res: errors.append(res.url) if res.status >= 400 else None)
         try:
             play(page, args.url, args.screenshots)
+        except Exception:
+            print("Last visible labels:", page.evaluate("window.labels"), "Errors:", errors)
+            raise
         finally:
             browser.close()
     assert not errors, errors
