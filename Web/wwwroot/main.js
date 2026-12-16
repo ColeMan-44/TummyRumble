@@ -27,14 +27,15 @@ function draw(name, x, y, w, h, cols, rows, frame, flip, opacity, rotation) {
 }
 
 function text(value, x, y, w, h, size, color) {
+    size *= 1.2;
     const lines = value.split("\n");
     ctx.fillStyle = color;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.font = "bold " + size + "px Arial, sans-serif";
+    ctx.font = "bold " + size + "px Placemat, sans-serif";
     const widest = Math.max(...lines.map(line => ctx.measureText(line).width));
     const fit = Math.min(size, size * w / Math.max(1, widest), h / (lines.length * 1.12));
-    ctx.font = "bold " + fit + "px Arial, sans-serif";
+    ctx.font = "bold " + fit + "px Placemat, sans-serif";
     for (let j = 0; j < lines.length; j++)
         ctx.fillText(lines[j], x + w / 2, y + h / 2 + (j - (lines.length - 1) / 2) * fit * 1.12);
 }
@@ -156,8 +157,10 @@ function start(frame) {
 async function main() {
     const { dotnet } = await import("./_framework/dotnet.js");
     const initial = ["Mat", "Logo", "Poster", "Ring0", "NEWRUN", "CONTINUE", "SETTINGS", "HOWTOPLAY"];
+    const font = new FontFace("Placemat", "url(./art/PatrickHand.ttf)");
+    document.fonts.add(font);
     const [runtime] = await Promise.all([
-        dotnet.create(),
+        dotnet.create(), font.load(),
         ...initial.map(name => artwork(name).decode())
     ]);
     runtime.setModuleImports("table", { draw, text, fill, play, volume, read, write, fullscreen });

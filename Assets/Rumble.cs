@@ -70,7 +70,7 @@ public sealed class Rumble : MonoBehaviour, ITable
         }
         if (e.type != EventType.Repaint) return;
         if (label == null) label = new GUIStyle(GUI.skin.label) {
-            fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter,
+            font = Resources.Load<Font>("PatrickHand"), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter,
             wordWrap = false, padding = new RectOffset(), richText = false
         };
         Matrix4x4 previous = GUI.matrix;
@@ -104,6 +104,7 @@ public sealed class Rumble : MonoBehaviour, ITable
     public void Label(string value, float x, float y, float w, float h, int size, string color)
     {
         label.normal.textColor = Paint(color);
+        size = Mathf.RoundToInt(size * 1.2f);
         label.fontSize = size;
         var content = new GUIContent(value);
         Vector2 measured = label.CalcSize(content);

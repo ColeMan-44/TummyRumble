@@ -178,10 +178,10 @@ public sealed partial class Book
         if (MenuLink(resume ? "CONTINUE" : "NEWRUN", y, true) || key == "Enter")
         {
             if (resume) Navigate(Page.Game);
-            else StartRun(Environment.TickCount & 0x7fffffff);
+            else StartRun(Guid.NewGuid().GetHashCode() & 0x7fffffff);
             return;
         }
-        if (resume && MenuLink("NEWRUN", 494)) StartRun(Environment.TickCount & 0x7fffffff);
+        if (resume && MenuLink("NEWRUN", 494)) StartRun(Guid.NewGuid().GetHashCode() & 0x7fffffff);
         if (MenuLink("HOWTOPLAY", resume ? 567 : 562)) { back = Page.Title; Navigate(Page.Help); }
         if (MenuLink("SETTINGS", resume ? 642 : 647)) { back = Page.Title; Navigate(Page.Options); }
         Text(note != "" ? note : "Wins  " + wins + "     /     Biggest fart  " + record,
@@ -438,7 +438,7 @@ public sealed partial class Book
         for (int i = 0; i < run.Route.Count; i++)
             Icon(run.Route[i] + 10, 720 + (i - (run.Route.Count - 1) * .5f) * 95, 547, 83);
         if (Button("Same seed", 382, 683, 246, 75, false, Blue)) StartRun(run.Seed);
-        if (Button("New run", 720, 683, 270, 80, true)) StartRun(Environment.TickCount & 0x7fffffff);
+        if (Button("New run", 720, 683, 270, 80, true)) StartRun(Guid.NewGuid().GetHashCode() & 0x7fffffff);
         if (Button("Main menu", 1058, 683, 246, 75, false, Blue)) Navigate(Page.Title);
     }
 }

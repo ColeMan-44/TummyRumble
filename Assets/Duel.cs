@@ -70,6 +70,29 @@ public sealed partial class Book
 
     static float Clamp(float t) => Math.Min(1, Math.Max(0, t));
 
+    // Rival and reply form a tiny two-line joke. All 108 winning pairs have
+    // their own punchline, indexed by the opposing drawing within its family.
+    static readonly string[][] Retorts = {
+        new[] { "My Bazoonka blasts your fart backwards!", "Bazoonka! Now the chili is confetti!", "My Bazoonka wins band practice!", "My Bazoonka fires beans back into orbit!", "Bazoonka! I popped your rainbow!", "My Bazoonka has a black hole plug!" },
+        new[] { "Well, MY elephant wears body armor!", "My elephant has a trunk full of brakes!", "My elephant wears a moon-proof helmet!", "My elephant keeps eight socks in its trunk!", "My elephant's armor is pinch-proof!", "Try lifting my armored elephant!" },
+        new[] { "Well, I farted. Armor has holes!", "Your pillows smell like my fart now!", "Snails can't reflect a silent fart!", "One tiny fart. Right in Grandma's purse.", "I farted before you put them in!", "Guess what I did in that cone." },
+        new[] { "My T. rex skates faster than smells!", "Roller Rex ate your chili for breakfast!", "My T. rex skates louder than that!", "My T. rex eats beans ON WHEELS!", "Rex skates up rainbows!", "My T. rex skates at light speed!" },
+        new[] { "My pillow fort catches confetti!", "My pillow fort has a NO SKATES sign!", "The moon just landed on my pillows!", "My fort has a laundry basket!", "My pillows have pinch-proof cases!", "Cows love landing on pillows!" },
+        new[] { "My chili blast melts elephant armor!", "I put chili in your pillowcase!", "My chili fogs up mirrors!", "That purse is full of chili stink!", "My chili goes in through your EARS!", "My hot air blasts your cone into space!" },
+        new[] { "My moon squishes tiny smells!", "The moon is a giant antacid!", "No sound on the moon. HA!", "I dropped the moon on Planet Poot!", "I parked the moon on your rainbow!", "My moon is too big to flush!" },
+        new[] { "My snail sends the confetti RIGHT BACK!", "My snail makes your skates go backwards!", "My snail bounces the moon back up!", "My mirror makes your socks fight each other!", "My snail made you pinch yourself!", "My snail reflects the tractor beam!" },
+        new[] { "My butt trumpet plays louder than a trunk!", "My trumpet blows your stuffing out!", "My trumpet shatters mirrors!", "My trumpet plays Grandma's scary song!", "My trumpet goes straight to your ears!", "My butt trumpet cancels spells!" },
+        new[] { "Eight socks soak up your tiny fart!", "My socks smell worse than your chili!", "I stuffed a sock in your trumpet!", "My socks have been in space for YEARS!", "My socks come in EIGHT colors!", "Black holes always lose the other sock!" },
+        new[] { "Grandma keeps confetti in her purse!", "Grandma's purse has spare brakes!", "Grandma has room for the moon!", "Grandma packed eight clean socks!", "Grandma packed crab crackers!", "Grandma has a bigger cow in her purse!" },
+        new[] { "My space beans float inside your armor!", "My beans make pillows levitate!", "My beans have no reflection!", "Grandma packed my space beans yesterday!", "Space beans teleport past nose plugs!", "My beans grow through traffic cones!" },
+        new[] { "My crab pinches its nose AND yours!", "My crab eats chili with both claws!", "My crab pinched your trumpet shut!", "My crab catches beans in midair!", "My crab snips rainbows in half!", "My crab pinches black holes shut!" },
+        new[] { "My nose plugs are confetti-proof!", "My plugs stop the wheels!", "My nose plugs fit moon craters!", "My nose plugs defeat ALL gym socks!", "My nose plugs pinch back!", "My nose plugs block the cow beam!" },
+        new[] { "My fart paints your armor pink!", "Rainbow fart! Your pillows are tie-dyed!", "My rainbow fart comes out BOTH sides!", "Your purse leaks rainbow stink!", "My fart is so bright you can SEE it!", "I farted a rainbow around the cone!" },
+        new[] { "My UFO vacuums up little farts!", "My cow drinks milk after spicy food!", "My cow moos in outer space!", "My UFO stole your whole bean planet!", "My cow munches rainbows!", "My flying cow lassoed that black hole!" },
+        new[] { "My cone wizard turns confetti into soup!", "My wizard put a cone on the skate rink!", "My wizard gave the moon a parking ticket!", "My wizard makes your socks disappear!", "My wizard turns crabs into parking cones!", "My wizard says NO PARKING IN THE SKY!" },
+        new[] { "My fart swallowed your whole elephant!", "My fart eats pillow forts for breakfast!", "My fart eats mirrors AND reflections!", "My fart is bigger inside than that purse!", "My fart sucked up your nose plugs!", "My fart ate the cone and the wizard!" }
+    };
+
     void Battle()
     {
         float speed = fast ? 2 : 1;
@@ -108,7 +131,8 @@ public sealed partial class Book
         Meter(1205, run.Enemy, run.MaxEnemy, Red);
 
         // Speech remains visible while choosing a reply.
-        Text("\"" + Run.Lines[id] + "\"", 720, 177, 687, 31, acting ? Blue : Ink);
+        string words = counter ? Retorts[id][enemy / 3] : Run.Lines[id];
+        Text("\"" + words + "\"", 720, 177, 710, 31, acting ? Blue : Ink);
         if (!acting)
         {
             float grow = reduced ? 1 : 1 - intro * .36f;
@@ -135,11 +159,10 @@ public sealed partial class Book
         for (int j = 0; j < run.Hand.Count; j++)
         {
             bool chosen = Card(run.Hand[j], 336 + 256 * j, 610, .988f, j);
-            if (!acting && (chosen || key == (j + 1).ToString()))
+            if (reply < 0 && (chosen || key == (j + 1).ToString()))
             {
                 reply = j;
                 Sfx("Gag" + run.Hand[j] % Run.Cards.Length);
-                return;
             }
         }
         Icon(22, 132, 572, 83);
@@ -147,7 +170,7 @@ public sealed partial class Book
         Icon(23, 1309, 561, 95, run.Redraws == 0 ? .42f : 1);
         bool available = run.Redraws > 0 && !acting;
         bool redraw = Button("Redraw " + run.Redraws, 1309, 648, 159, 53, available, Brown);
-        if (available && (redraw || Hit(1309, 561, 118, 97) || key == "r"))
+        if (reply < 0 && available && (redraw || Hit(1309, 561, 118, 97) || key == "r"))
         {
             run.Redraw();
             Sfx("Snack", 1.3f);
@@ -183,7 +206,7 @@ public sealed partial class Book
             case 3: angle = 11 * wobble; y += 25 * wobble; break;
             case 4: y -= 46 * Math.Abs(wobble); break;
             case 5: angle = -26 * arc; width += 50 * arc; break;
-            case 6: x = 837 - 240 * (1 - t); y -= 117 * (1 - t * t); angle = 180 * t; break;
+            case 6: x = 837 - 240 * (1 - t); y -= 54 * (1 - t * t); angle = 180 * t; break;
             case 7: x -= arc * 66; angle = -12 * wobble; break;
             case 8: y -= 28 * arc; angle = -25 * arc + 9 * wobble; break;
             case 9: angle = 360 * t; y += 21 * wobble; break;
@@ -191,8 +214,8 @@ public sealed partial class Book
             case 11: angle = -270 * t; y -= 59 * arc; break;
             case 12: x += wobble * 32; width += 47 * arc; break;
             case 13: angle = 24 * wobble; width -= 31 * arc; break;
-            case 14: y -= 83 * arc; break;
-            case 15: y -= 62 * t; x += 27 * wobble; break;
+            case 14: y -= 50 * arc; break;
+            case 15: y -= 47 * t; x += 27 * wobble; break;
             case 16: angle = 17 * wobble; y -= 37 * arc; break;
             case 17: angle = t * 360; width += 64 * t; break;
         }
