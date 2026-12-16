@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <WasmEnableWebcil>true</WasmEnableWebcil>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/Run.cs;../Assets/Book.cs;../Assets/Duel.cs" />
+    <Content Include="../Assets/Resources/Crayon/*.png" Link="wwwroot/art/%(Filename)%(Extension)" />
+    <Content Include="../Assets/Resources/*.wav" Link="wwwroot/sound/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

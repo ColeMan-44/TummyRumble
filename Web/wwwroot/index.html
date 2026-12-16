@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Tummy Rumble</title>
+    <link rel="icon" href="./art/Icon0.png">
+    <style>
+        html, body { margin: 0; height: 100%; background: #272939; color: #fff7df; }
+        body { display: grid; height: 100dvh; place-items: center; overflow: hidden; font: bold 1.2rem system-ui, sans-serif; }
+        canvas {
+            width: min(100vw, 177.77778vh); width: min(100vw, 177.77778dvh);
+            height: auto; touch-action: none;
+            user-select: none; -webkit-user-select: none; display: block;
+        }
+        #status { position: absolute; text-align: center; max-width: 80vw; }
+        #status img { display: block; margin: auto; width: min(420px, 54vw); }
+        #rotate { display: none; }
+        @media (orientation: portrait) and (pointer: coarse) {
+            #rotate { display: block; position: absolute; bottom: 8%; font-size: 0.875rem; }
+        }
+    </style>
+</head>
+<body>
+    <canvas width="1440" height="810" aria-label="Tummy Rumble card game"></canvas>
+    <div id="status" role="status">
+        <img src="./art/Logo.png" alt="Tummy Rumble">
+        <p>Sharpening crayons…</p>
+    </div>
+    <p id="rotate">Turn sideways for bigger cards.</p>
+    <noscript>Enable JavaScript to play.</noscript>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

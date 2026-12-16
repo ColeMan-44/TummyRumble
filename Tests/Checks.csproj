@@ -4,7 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../Assets/Run.cs" />
+    <Compile Include="../Assets/Run.cs;../Assets/Book.cs;../Assets/Duel.cs" />
   </ItemGroup>
   <ItemGroup Condition="'$(UnityRefs)' != ''">
     <Compile Include="../Assets/Rumble.cs" />
