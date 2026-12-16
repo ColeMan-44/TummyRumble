@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/Run.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UnityRefs)' != ''">
+    <Compile Include="../Assets/Rumble.cs" />
+    <Reference Include="$(UnityRefs)/UnityEngine.*Module.dll" />
+  </ItemGroup>
+</Project>
